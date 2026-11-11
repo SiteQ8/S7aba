@@ -27,29 +27,29 @@
 
 ---
 
-## ⚠️ Legal Disclaimer
+## Legal Disclaimer
 
 **S7aba is designed for authorized security testing only.** Usage of this tool for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state, and federal laws. The author assumes no liability and is not responsible for any misuse or damage caused by this program.
 
 ---
 
-## 🔍 What is S7aba?
+## What is S7aba?
 
-**S7aba** (سحابة — Arabic word for "Cloud") is a pure Bash cloud privilege escalation and post-exploitation framework designed for red teamers, penetration testers, and cloud security professionals.
+**S7aba** (سحابة، Arabic word for "Cloud") is a pure Bash cloud privilege escalation and post-exploitation framework designed for red teamers, penetration testers, and cloud security professionals.
 
-It auto-detects your cloud environment, enumerates permissions and misconfigurations, identifies privilege escalation paths, and provides post-exploitation capabilities — all from a single command-line tool with **zero dependencies** beyond standard cloud CLIs.
+It auto-detects your cloud environment, enumerates permissions and misconfigurations, identifies privilege escalation paths, and provides post-exploitation capabilities, all from a single command-line tool with **zero dependencies** beyond standard cloud CLIs.
 
 ### Why S7aba?
 
-- **Pure Bash** — No Python, Go, or Ruby required. Runs anywhere Bash runs
-- **Multi-Cloud** — Single framework for AWS, Azure, GCP, and Kubernetes
-- **Modular** — Plug-and-play modules for each provider and attack phase
-- **Safe by Default** — Dry-run mode, confirmation prompts, full audit logging
-- **Extensible** — Add new providers or techniques by creating simple shell scripts
+- **Pure Bash**: No Python, Go, or Ruby required. Runs anywhere Bash runs
+- **Multi-Cloud**: Single framework for AWS, Azure, GCP, and Kubernetes
+- **Modular**: Plug-and-play modules for each provider and attack phase
+- **Safe by Default**: Dry-run mode, confirmation prompts, full audit logging
+- **Extensible**: Add new providers or techniques by creating simple shell scripts
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 ### Help Menu
 <p align="center">
@@ -68,7 +68,7 @@ It auto-detects your cloud environment, enumerates permissions and misconfigurat
 
 ---
 
-## ✨ Features
+## Features
 
 | Phase | Capability | Description |
 |-------|-----------|-------------|
@@ -88,7 +88,7 @@ It auto-detects your cloud environment, enumerates permissions and misconfigurat
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone
@@ -112,14 +112,14 @@ chmod +x s7aba.sh
 - `curl`, `jq`, `grep`, `awk`, `sed`, `base64`
 
 **At least one cloud CLI:**
-- AWS CLI (`aws`) — for AWS assessments
-- Azure CLI (`az`) — for Azure assessments
-- Google Cloud SDK (`gcloud`) — for GCP assessments
-- kubectl — for Kubernetes assessments
+- AWS CLI (`aws`): for AWS assessments
+- Azure CLI (`az`): for Azure assessments
+- Google Cloud SDK (`gcloud`): for GCP assessments
+- kubectl: for Kubernetes assessments
 
 ---
 
-## 📖 Usage
+## Usage
 
 ```
 ./s7aba.sh [OPTIONS] <COMMAND> [ARGS]
@@ -165,7 +165,7 @@ OPTIONS:
 
 ---
 
-## 🎯 Attack Flow
+## Attack Flow
 
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
@@ -259,7 +259,7 @@ S7aba checks for **14+ known AWS IAM privilege escalation techniques**:
 
 ---
 
-## ☁️ Supported Providers
+## Supported Providers
 
 | Provider | Status | Recon | Privesc | Lateral | Persist | Exfil | Cleanup |
 |----------|--------|-------|---------|---------|---------|-------|---------|
@@ -272,7 +272,7 @@ All 4 providers fully implemented across all 6 attack phases + reporting.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 S7aba/
@@ -305,7 +305,7 @@ S7aba/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Whether it's new cloud provider modules, additional escalation techniques, bug fixes, or documentation improvements.
 
@@ -313,15 +313,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ### Areas for Contribution
 
-- 🔧 **Azure/GCP/K8s modules** — Implement recon, privesc, lateral, persist, exfil
-- 🧪 **New escalation techniques** — Add emerging IAM abuse methods
-- 📊 **Report templates** — PDF reports, SARIF output, integration with platforms
-- 🧹 **Testing** — Unit tests, integration tests, CI/CD
-- 📖 **Documentation** — Tutorials, walkthroughs, video demos
+- **Azure/GCP/K8s modules**: Implement recon, privesc, lateral, persist, exfil
+- **New escalation techniques**: Add emerging IAM abuse methods
+- **Report templates**: PDF reports, SARIF output, integration with platforms
+- **Testing**: Unit tests, integration tests, CI/CD
+- **Documentation**: Tutorials, walkthroughs, video demos
 
 ---
 
-## 🔒 Security
+## Security
 
 Found a vulnerability? Please report it responsibly.
 
@@ -331,21 +331,21 @@ See [SECURITY.md](SECURITY.md) for our security policy and disclosure process.
 
 ---
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License, see [LICENSE](LICENSE) for details.
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
-- [Rhino Security Labs](https://rhinosecuritylabs.com/) — AWS IAM privilege escalation research
-- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) — Cloud security references
-- [HackTricks Cloud](https://cloud.hacktricks.xyz/) — Cloud pentesting methodology
-- [Prowler](https://github.com/prowler-cloud/prowler) — Inspiration for cloud security tooling
+- [Rhino Security Labs](https://rhinosecuritylabs.com/): AWS IAM privilege escalation research
+- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings): Cloud security references
+- [HackTricks Cloud](https://cloud.hacktricks.xyz/): Cloud pentesting methodology
+- [Prowler](https://github.com/prowler-cloud/prowler): Inspiration for cloud security tooling
 
 ---
 
 <p align="center">
-  <sub>Built by <a href="https://github.com/SiteQ8">@SiteQ8</a> — Ali AlEnezi 🇰🇼</sub>
+  <sub>Built by <a href="https://github.com/SiteQ8">@SiteQ8</a>, Ali AlEnezi 🇰🇼</sub>
 </p>
