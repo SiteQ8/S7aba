@@ -331,6 +331,10 @@ See [SECURITY.md](SECURITY.md) for our security policy and disclosure process.
 
 ---
 
+## Demo data
+
+Demo data: the terminal output on the project page and the sample results in this README are hardcoded samples that only show how the tool works. Every account, host and organisation in them is fictional.
+
 ## License
 
 This project is licensed under the MIT License, see [LICENSE](LICENSE) for details.
