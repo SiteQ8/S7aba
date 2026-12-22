@@ -1,0 +1,8 @@
+# The modules are chosen while the tool runs, so ShellCheck cannot open them from here.
+disable=SC1090
+# Colours, the user, the region and the options are set in one file and read in another.
+disable=SC2034
+# A cloud command that fails must not stop the run, so its result is not checked at once.
+disable=SC2155
+# The name of a permission is compared letter by letter, not as a pattern.
+disable=SC2076

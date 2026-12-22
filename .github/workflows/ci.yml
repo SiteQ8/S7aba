@@ -16,25 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install ShellCheck
-        run: sudo apt-get install -y shellcheck
-
-      - name: Run ShellCheck on main script
-        run: shellcheck -x s7aba.sh
-
-      - name: Run ShellCheck on libraries
-        run: |
-          for f in src/lib/*.sh; do
-            echo "Checking $f..."
-            shellcheck -x "$f" || true
-          done
-
-      - name: Run ShellCheck on modules
-        run: |
-          for f in src/modules/*.sh; do
-            echo "Checking $f..."
-            shellcheck -x "$f" || true
-          done
+      - name: Run ShellCheck on the tool, its libraries and its modules
+        run: shellcheck -x -S warning s7aba.sh src/lib/*.sh src/modules/*.sh
 
   syntax-check:
     name: Bash Syntax Check
@@ -44,7 +27,7 @@ jobs:
 
       - name: Check bash syntax
         run: |
-          find . -name "*.sh" -exec bash -n {} \;
+          for f in $(git ls-files '*.sh'); do bash -n "$f" || exit 1; done
 
   version-check:
     name: Version Consistency
