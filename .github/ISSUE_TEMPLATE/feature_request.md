@@ -1,7 +1,7 @@
 ---
-name: 💡 Feature Request
-about: Suggest a new feature or enhancement
-title: '[FEATURE] '
+name: Request
+about: Suggest a change
+title: ''
 labels: enhancement
 assignees: SiteQ8
 ---

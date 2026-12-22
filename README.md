@@ -1,355 +1,124 @@
+<!-- logo -->
 <p align="center">
-  <img src="docs/screenshots/banner.svg" alt="S7aba Banner" width="800"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="S7aba">
+  </picture>
 </p>
+<!-- /logo -->
 
-<p align="center">
-  <strong>Cloud Privilege Escalation & Post-Exploitation Framework</strong>
-</p>
+# S7aba | سحابة
 
-<p align="center">
-  <a href="#-quick-start"><img src="https://img.shields.io/badge/version-1.0.0-00e5a0?style=flat-square&logo=hackthebox&logoColor=white" alt="Version"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"/></a>
-  <a href="#-supported-providers"><img src="https://img.shields.io/badge/cloud-AWS%20|%20Azure%20|%20GCP%20|%20K8s-purple?style=flat-square" alt="Clouds"/></a>
-  <a href="#"><img src="https://img.shields.io/badge/language-Bash-fbbf24?style=flat-square&logo=gnubash&logoColor=white" alt="Bash"/></a>
-  <a href="https://github.com/SiteQ8/S7aba/stargazers"><img src="https://img.shields.io/github/stars/SiteQ8/S7aba?style=flat-square&color=yellow" alt="Stars"/></a>
-  <a href="https://github.com/SiteQ8/S7aba/issues"><img src="https://img.shields.io/github/issues/SiteQ8/S7aba?style=flat-square" alt="Issues"/></a>
-  <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-policy-ff4057?style=flat-square" alt="Security"/></a>
-</p>
+S7aba looks at a cloud account the way someone who broke into it would. It shows what the stolen identity can see, how it could turn itself into an administrator, and where it could go next. It is a set of Bash scripts for AWS, Azure, Google Cloud and Kubernetes, and سحابة is the Arabic word for cloud.
 
-<p align="center">
-  <a href="#-features">Features</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-usage">Usage</a> •
-  <a href="#-attack-flow">Attack Flow</a> •
-  <a href="#-supported-providers">Providers</a> •
-  <a href="#-contributing">Contributing</a>
-</p>
+It is for a defender who wants to see their own account from that side before someone else does, and for a tester working under a contract.
 
----
+> **Permission comes first.** Use S7aba only on an account you own, or with the written permission of its owner. `privesc`, `persist` and `cleanup` change the account: they grant rights, create working keys and delete things. Try them in an account made for testing, never in production, and begin every command with `--dry-run`. Entering an account without permission is a crime in Kuwait and the other Gulf states.
 
-## Legal Disclaimer
+## Look without changing anything
 
-**S7aba is designed for authorized security testing only.** Usage of this tool for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state, and federal laws. The author assumes no liability and is not responsible for any misuse or damage caused by this program.
-
----
-
-## What is S7aba?
-
-**S7aba** (سحابة، Arabic word for "Cloud") is a pure Bash cloud privilege escalation and post-exploitation framework designed for red teamers, penetration testers, and cloud security professionals.
-
-It auto-detects your cloud environment, enumerates permissions and misconfigurations, identifies privilege escalation paths, and provides post-exploitation capabilities, all from a single command-line tool with **zero dependencies** beyond standard cloud CLIs.
-
-### Why S7aba?
-
-- **Pure Bash**: No Python, Go, or Ruby required. Runs anywhere Bash runs
-- **Multi-Cloud**: Single framework for AWS, Azure, GCP, and Kubernetes
-- **Modular**: Plug-and-play modules for each provider and attack phase
-- **Safe by Default**: Dry-run mode, confirmation prompts, full audit logging
-- **Extensible**: Add new providers or techniques by creating simple shell scripts
-
----
-
-## Screenshots
-
-### Help Menu
-<p align="center">
-  <img src="docs/screenshots/help.svg" alt="S7aba Help Menu" width="750"/>
-</p>
-
-### Cloud Reconnaissance
-<p align="center">
-  <img src="docs/screenshots/recon.svg" alt="S7aba Recon Output" width="750"/>
-</p>
-
-### Privilege Escalation Discovery
-<p align="center">
-  <img src="docs/screenshots/privesc.svg" alt="S7aba Privesc Output" width="750"/>
-</p>
-
----
-
-## Features
-
-| Phase | Capability | Description |
-|-------|-----------|-------------|
-| 🔍 **Recon** | Identity & Permissions | Enumerate IAM users, roles, policies, and effective permissions |
-| 🔍 **Recon** | Service Discovery | Map S3, EC2, Lambda, RDS, and other cloud resources |
-| 🔍 **Recon** | Network Analysis | VPCs, security groups, public endpoints, IMDS configuration |
-| 🔍 **Recon** | Secret Scanning | SSM parameters, Secrets Manager, Lambda env vars |
-| ⚡ **Privesc** | IAM Escalation | 14+ AWS privilege escalation methods (Rhino Security style) |
-| ⚡ **Privesc** | Policy Abuse | CreatePolicyVersion, SetDefaultPolicyVersion, inline policies |
-| ⚡ **Privesc** | Role Chaining | PassRole+Lambda, PassRole+EC2, PassRole+CloudFormation |
-| 🔗 **Lateral** | Trust Mapping | Cross-account roles, service-linked roles, federation |
-| 🔗 **Lateral** | Service Pivots | Move between cloud services using discovered credentials |
-| 🛡️ **Persist** | IAM Backdoors | Create persistent access through IAM manipulation |
-| 📤 **Exfil** | Data Discovery | Find and classify sensitive data across cloud storage |
-| 🧹 **Cleanup** | Artifact Removal | Remove traces, logs, and created resources |
-| 📊 **Report** | Multi-Format | Generate reports in Text, JSON, or HTML |
-
----
-
-## Quick Start
+It needs Bash 4, `curl`, `jq` and the command line of your cloud (`aws`, `az`, `gcloud` or `kubectl`), signed in as the identity you want to test.
 
 ```bash
-# Clone
 git clone https://github.com/SiteQ8/S7aba.git
 cd S7aba
-
-# Make executable
-chmod +x s7aba.sh
-
-# Run reconnaissance (auto-detects cloud provider)
-./s7aba.sh recon
-
-# Or specify provider
-./s7aba.sh -p aws recon
+./s7aba.sh -p azure recon                # what this identity sees
+./s7aba.sh -p azure --dry-run privesc    # what it could turn itself into
+./s7aba.sh -o html report                # one page with the findings
 ```
 
-### Prerequisites
+`-p` takes `aws`, `azure`, `gcp` or `k8s`. `-v` shows more. The logs go to `logs/` and the reports to `reports/`.
 
-**Required:**
-- Bash 4.0+
-- `curl`, `jq`, `grep`, `awk`, `sed`, `base64`
+## The commands
 
-**At least one cloud CLI:**
-- AWS CLI (`aws`): for AWS assessments
-- Azure CLI (`az`): for Azure assessments
-- Google Cloud SDK (`gcloud`): for GCP assessments
-- kubectl: for Kubernetes assessments
+| Command | What it does | Does it change the account? |
+|---|---|---|
+| `recon` | Lists who you are, what you may do, the services and networks you see, and what stands open: public storage, public databases, open firewall rules, secrets in settings | No, but it reads. To learn whether a secret can be opened on Azure and Google Cloud, it opens it. The value is not shown, and the reading is recorded |
+| `privesc` | Compares your permissions with 54 known ways to gain more, and lists the ones that are open to you | Only if you answer yes and name one of them. With `--dry-run` it stops at the list |
+| `lateral` | Lists trust between accounts, services and identities | No, but on AWS it tries to assume every role it finds, and `--dry-run` does not hold that back |
+| `exfil` | Lists the data stores, file names that look sensitive, and the ways data could leave | No. It copies nothing |
+| `persist` | Leaves a way back in, after you choose which one | **Yes.** With `--dry-run` it only says so |
+| `cleanup` | Deletes what `persist` left | **Yes.** With `--dry-run` it only lists |
+| `report` | Puts the findings of every run in one file, as text or HTML. The JSON file holds only their number | No |
 
----
+## What to look for in your own account
 
-## Usage
+These are the permissions behind the 54 paths. Each one is ordinary in the right hands and a way to full control in the wrong ones.
 
-```
-./s7aba.sh [OPTIONS] <COMMAND> [ARGS]
+| Cloud | Paths | Permissions and roles |
+|---|---|---|
+| AWS | 14 | `iam:CreatePolicyVersion`, `iam:SetDefaultPolicyVersion`, `iam:AttachUserPolicy`, `iam:AttachGroupPolicy`, `iam:PutUserPolicy`, `iam:AddUserToGroup`, `iam:UpdateAssumeRolePolicy`, `iam:CreateAccessKey`, `lambda:UpdateFunctionCode`, `ssm:SendCommand`, and `iam:PassRole` together with `lambda:CreateFunction`, `ec2:RunInstances`, `cloudformation:CreateStack` or `glue:CreateDevEndpoint` |
+| Azure | 15 | User Access Administrator, Contributor, Virtual Machine Contributor, Automation Contributor, Logic App Contributor, Key Vault Contributor, ownership of an app registration, the managed identity of a machine, consent given for the whole tenant |
+| Google Cloud | 12 | `resourcemanager.projects.setIamPolicy`, `iam.serviceAccountKeys.create`, `iam.serviceAccounts.getAccessToken`, `iam.serviceAccounts.signBlob` or `signJwt`, `iam.roles.update`, `compute.instances.setMetadata`, `cloudbuild.builds.create`, `deploymentmanager.deployments.create`, `orgpolicy.policy.set`, and `iam.serviceAccounts.actAs` together with `compute.instances.create`, `cloudfunctions.functions.create` or `run.services.create` |
+| Kubernetes | 13 | `create` on pods, pods/exec, rolebindings, clusterrolebindings, cronjobs, daemonsets and serviceaccounts/token, `get` on secrets, `patch` on pods, deployments and clusterroles, `escalate` on clusterroles, `impersonate` on users and serviceaccounts |
 
-COMMANDS:
-  recon          Enumerate cloud environment & permissions
-  privesc        Identify & exploit privilege escalation paths
-  persist        Establish persistence mechanisms
-  exfil          Data discovery & exfiltration techniques
-  lateral        Lateral movement across cloud services
-  cleanup        Remove artifacts & cover tracks
-  report         Generate assessment report
-  interactive    Launch interactive TUI mode
+When one of them turns up, take it away from every person and workload that does not need it. Where it is needed, give it to one pipeline or for a limited time, and raise an alert when it is used.
 
-OPTIONS:
-  -p, --provider   Target cloud (aws|azure|gcp|k8s|multi)
-  -r, --region     Target region
-  -o, --output     Output format (text|json|html)
-  -v, --verbose    Verbose output
-  -d, --dry-run    Simulate without executing
-  -h, --help       Show help
-  --version        Show version
-```
+## What your logs should show
 
-### Examples
+Run a command in the test account, then ask the operations team what they saw. This is what they should find:
 
-```bash
-# Full recon with verbose logging
-./s7aba.sh -v -p aws recon
+| Command | Trace |
+|---|---|
+| `privesc` on AWS | 23 calls to `SimulatePrincipalPolicy` in a row |
+| `lateral` on AWS | `AssumeRole` for one role after another, with the session name `s7aba-test` |
+| `recon` on Azure and Google Cloud | A secret read in each vault, or the latest version of each secret |
+| `persist` on AWS | `CreateUser` for a name that starts with `svc-monitoring`, then `CreateAccessKey` and `AttachUserPolicy` with `AdministratorAccess` |
+| `persist` on Azure | A new app registration with the same beginning, and the Contributor role on the subscription |
+| `persist` on Google Cloud | A new service account that starts with `svc-monitor`, or a new key for an old one |
+| `persist` on Kubernetes | A CronJob named `system-health-check` or a DaemonSet named `node-monitor` |
 
-# Privilege escalation scan (dry-run)
-./s7aba.sh -p aws -d privesc
+If nothing was seen, the gap is the finding.
 
-# Kubernetes lateral movement
-./s7aba.sh -p k8s lateral
+## Before you use it
 
-# Generate HTML report
-./s7aba.sh -o html report
+- **The log can hold working keys.** `persist` prints the key it creates and writes it to `logs/`. Delete the key and the log when the test ends.
+- **`cleanup` finds its things by name, and it does not ask.** On Google Cloud it deletes every service account with Monitoring in its display name, and on AWS and Azure everything named `svc-monitoring`. If you have something of your own with such a name, it goes too. Run `--dry-run cleanup` first and read the list.
+- **An empty answer is not a clean one.** This is version 1.0.0, and on AWS several commands stop early or come back with nothing. Read it as "not looked at".
+- **It does not hide.** The cloud provider records what it does, which is the point of the exercise.
 
-# Interactive TUI mode
-./s7aba.sh interactive
-```
+To report a problem in the tool itself, see [SECURITY.md](SECURITY.md). The conditions of use are in [NOTICE.md](NOTICE.md).
 
----
+The AWS paths follow the research of [Rhino Security Labs](https://rhinosecuritylabs.com/).
 
-## Attack Flow
+<!-- about -->
+## The author and the book
 
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│    RECON      │────▶│   PRIVESC    │────▶│   LATERAL    │
-│              │     │              │     │   MOVEMENT   │
-│ • Identity   │     │ • IAM Paths  │     │ • Trust Map  │
-│ • Permissions│     │ • Policy Abuse│    │ • Svc Pivots │
-│ • Services   │     │ • Role Chain │     │ • Targets    │
-│ • Network    │     │ • Exploit    │     │              │
-└──────────────┘     └──────────────┘     └──────┬───────┘
-                                                  │
-┌──────────────┐     ┌──────────────┐     ┌──────▼───────┐
-│    REPORT    │◀────│   CLEANUP    │◀────│  PERSIST &   │
-│              │     │              │     │   EXFIL      │
-│ • Text/JSON  │     │ • Remove     │     │ • Backdoors  │
-│ • HTML       │     │   artifacts  │     │ • Data Disc. │
-│ • Findings   │     │ • Cover logs │     │ • Exfil Chan.│
-└──────────────┘     └──────────────┘     └──────────────┘
-```
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-### AWS Privilege Escalation Methods
+S7aba is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-S7aba checks for **14+ known AWS IAM privilege escalation techniques**:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a provider adds a permission or changes one, the list of permissions is reviewed here first, and the book’s section on identity in the cloud is then checked against it. It adds:
 
-| # | Method | Risk | Description |
-|---|--------|------|-------------|
-| 1 | `CreatePolicyVersion` | HIGH | Create admin policy version, set as default |
-| 2 | `SetDefaultPolicyVersion` | HIGH | Switch to older, more permissive policy version |
-| 3 | `PassRole+Lambda` | HIGH | Pass admin role to Lambda function |
-| 4 | `PassRole+EC2` | HIGH | Launch EC2 with admin instance profile |
-| 5 | `AttachUserPolicy` | CRITICAL | Attach AdministratorAccess to self |
-| 6 | `AttachGroupPolicy` | HIGH | Attach admin policy to user's group |
-| 7 | `PutUserPolicy` | CRITICAL | Add inline admin policy to user |
-| 8 | `AddUserToGroup` | HIGH | Join admin group |
-| 9 | `UpdateAssumeRolePolicy` | HIGH | Modify admin role trust policy |
-| 10 | `PassRole+CloudFormation` | HIGH | CFN stack with admin role |
-| 11 | `LambdaCodeInjection` | MEDIUM | Modify Lambda to exfil credentials |
-| 12 | `SSMCommand` | HIGH | Execute on EC2 via SSM |
-| 13 | `CreateAccessKey` | MEDIUM | Generate keys for other users |
-| 14 | `PassRole+Glue` | HIGH | Glue dev endpoint with admin role |
+- The cloud permissions that turn an ordinary identity into an administrator, by provider (chapter 8, Network and Cloud Security, Residency and Sovereignty)
+- What each command leaves in the logs, so the operations team knows what to look for (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- A joint exercise: the tester runs one command and the defender looks for its trace (chapter 20, Offensive Security and Assurance)
 
-### Azure Privilege Escalation Methods
+<br clear="both">
 
-| # | Method | Risk | Description |
-|---|--------|------|-------------|
-| 1 | `UserAccessAdmin→Owner` | CRITICAL | Self-assign Owner role via User Access Admin |
-| 2 | `Contributor→RunCommand` | HIGH | Execute commands on VMs via Run Command |
-| 3 | `Contributor→CustomScript` | HIGH | Deploy Custom Script Extension on VMs |
-| 4 | `Contributor→FunctionApp` | HIGH | Create Function App with managed identity |
-| 5 | `VMRunCommand` | HIGH | Run arbitrary commands on virtual machines |
-| 6 | `AutomationRunbook` | HIGH | Create runbook with RunAs account |
-| 7 | `LogicAppManagedId` | HIGH | Logic App with managed identity for ARM access |
-| 8 | `KeyVaultPolicyMod` | HIGH | Modify Key Vault access policies |
-| 9 | `AppSecretAdd` | HIGH | Add credentials to owned application |
-| 10 | `ManagedIdentityToken` | HIGH | Extract MI token from IMDS |
-| 11 | `TenantConsent` | CRITICAL | Abuse tenant-wide consented permissions |
+<div dir="rtl">
 
-### GCP Privilege Escalation Methods
+## عن الأداة والكتاب
 
-| # | Method | Risk | Description |
-|---|--------|------|-------------|
-| 1 | `SetIamPolicy` | CRITICAL | Modify project IAM to grant Owner |
-| 2 | `CreateSAKey` | HIGH | Generate key for privileged SA |
-| 3 | `GetSAToken` | HIGH | Generate access token for SA |
-| 4 | `SignBlobJwt` | HIGH | Sign blobs/JWTs as service account |
-| 5 | `ActAs+Compute` | HIGH | Create VM with privileged SA |
-| 6 | `ActAs+CloudFunction` | HIGH | Deploy Cloud Function with privileged SA |
-| 7 | `ActAs+CloudRun` | HIGH | Deploy Cloud Run with privileged SA |
-| 8 | `SetMetadata` | HIGH | Inject startup script via instance metadata |
-| 9 | `CloudBuild` | HIGH | Submit build using Cloud Build SA |
-| 10 | `UpdateRole` | HIGH | Add permissions to custom role |
-| 11 | `DeploymentManager` | HIGH | Create deployment with DM SA |
-| 12 | `OrgPolicyOverride` | CRITICAL | Override org security policies |
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-### Kubernetes Privilege Escalation Methods
+سحابة تنظر إلى الحساب السحابي بعين من اخترقه، فتبين ما تراه الهوية المسروقة وكيف ترفع صلاحياتها وأين يمكن أن تصل، وهي لمن يختبر حسابا يملكه أو معه إذن مكتوب باختباره.
 
-| # | Method | Risk | Description |
-|---|--------|------|-------------|
-| 1 | `BindClusterAdmin` | CRITICAL | ClusterRoleBinding to cluster-admin |
-| 2 | `EscalateClusterRole` | CRITICAL | Modify ClusterRole with wildcard perms |
-| 3 | `PrivilegedPod` | HIGH | Privileged pod to escape to host |
-| 4 | `HostPathPod` | HIGH | Mount host filesystem into pod |
-| 5 | `HostPIDPod` | HIGH | Pod with hostPID for node process access |
-| 6 | `ReadSecrets` | HIGH | Read SA tokens and secrets |
-| 7 | `Impersonate` | HIGH | Impersonate privileged users/SAs |
-| 8 | `PodExec` | HIGH | Exec into existing privileged pods |
-| 9 | `PatchWorkload` | HIGH | Modify pods/deployments for escalation |
-| 10 | `DaemonSetAllNodes` | HIGH | Deploy DaemonSet on every node |
-| 11 | `MintSAToken` | HIGH | Create tokens for privileged SAs |
-| 12 | `CronJobBackdoor` | MEDIUM | CronJob for persistent execution |
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
----
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-## Supported Providers
+حين يضيف مزود سحابي صلاحية جديدة أو يغير صلاحية قائمة تراجع قائمة الصلاحيات هنا أولا، ثم يراجع عليها كلام الكتاب عن الهوية في السحابة.
 
-| Provider | Status | Recon | Privesc | Lateral | Persist | Exfil | Cleanup |
-|----------|--------|-------|---------|---------|---------|-------|---------|
-| **AWS** | ✅ Ready | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Azure** | ✅ Ready | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **GCP** | ✅ Ready | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Kubernetes** | ✅ Ready | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+- الصلاحيات السحابية التي ترفع هوية عادية إلى مدير، مرتبة بحسب المزود (الفصل 10، أمن الحوسبة السحابية)
+- ما يتركه كل أمر من أثر في السجلات، ليعرف فريق المراقبة عما يبحث (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- تمرين مشترك يشغل فيه المختبر أمرا واحدا ويبحث المدافع عن أثره (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
-All 4 providers fully implemented across all 6 attack phases + reporting.
+<br clear="both">
 
----
-
-## Project Structure
-
-```
-S7aba/
-├── s7aba.sh                  # Main entry point
-├── src/
-│   ├── lib/
-│   │   ├── utils.sh          # Utility functions
-│   │   ├── logger.sh         # Logging & output formatting
-│   │   └── cloud_detect.sh   # Cloud provider auto-detection
-│   └── modules/
-│       ├── recon_aws.sh       # AWS reconnaissance
-│       ├── privesc_aws.sh     # AWS privilege escalation
-│       ├── lateral_*.sh       # Lateral movement modules
-│       ├── persist_*.sh       # Persistence modules
-│       ├── exfil_*.sh         # Data exfiltration modules
-│       ├── cleanup_*.sh       # Cleanup modules
-│       └── report.sh          # Report generation
-├── ui/
-│   └── index.html             # Web UI landing page
-├── docs/
-│   └── screenshots/           # Documentation screenshots
-├── logs/                      # Runtime logs (gitignored)
-├── reports/                   # Generated reports (gitignored)
-├── SECURITY.md                # Security policy
-├── CONTRIBUTING.md            # Contribution guidelines
-├── CODE_OF_CONDUCT.md         # Code of conduct
-├── LICENSE                    # MIT License
-└── README.md                  # This file
-```
-
----
-
-## Contributing
-
-Contributions are welcome! Whether it's new cloud provider modules, additional escalation techniques, bug fixes, or documentation improvements.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-### Areas for Contribution
-
-- **Azure/GCP/K8s modules**: Implement recon, privesc, lateral, persist, exfil
-- **New escalation techniques**: Add emerging IAM abuse methods
-- **Report templates**: PDF reports, SARIF output, integration with platforms
-- **Testing**: Unit tests, integration tests, CI/CD
-- **Documentation**: Tutorials, walkthroughs, video demos
-
----
-
-## Security
-
-Found a vulnerability? Please report it responsibly.
-
-See [SECURITY.md](SECURITY.md) for our security policy and disclosure process.
-
-**Do NOT open public issues for security vulnerabilities.**
-
----
-
-## Demo data
-
-Demo data: the terminal output on the project page and the sample results in this README are hardcoded samples that only show how the tool works. Every account, host and organisation in them is fictional.
+</div>
+<!-- /about -->
 
 ## License
 
-This project is licensed under the MIT License, see [LICENSE](LICENSE) for details.
-
----
-
-## Acknowledgments
-
-- [Rhino Security Labs](https://rhinosecuritylabs.com/): AWS IAM privilege escalation research
-- [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings): Cloud security references
-- [HackTricks Cloud](https://cloud.hacktricks.xyz/): Cloud pentesting methodology
-- [Prowler](https://github.com/prowler-cloud/prowler): Inspiration for cloud security tooling
-
----
-
-<p align="center">
-  <sub>Built by <a href="https://github.com/SiteQ8">@SiteQ8</a>, Ali AlEnezi 🇰🇼</sub>
-</p>
+MIT, see [LICENSE](LICENSE).

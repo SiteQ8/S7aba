@@ -1,36 +1,7 @@
-## Description
+## What changes
 
-Brief description of the changes.
+Say it in one or two sentences, with the command and the cloud it is about.
 
-## Type of Change
+## How it was tested
 
-- [ ] 🐛 Bug fix
-- [ ] ✨ New feature
-- [ ] 📖 Documentation
-- [ ] ♻️ Refactoring
-- [ ] 🧪 Tests
-
-## Cloud Provider(s) Affected
-
-- [ ] AWS
-- [ ] Azure
-- [ ] GCP
-- [ ] Kubernetes
-- [ ] None (general)
-
-## Checklist
-
-- [ ] My code follows the project's coding standards
-- [ ] I have tested my changes
-- [ ] I have updated documentation as needed
-- [ ] I have added appropriate log messages
-- [ ] My changes don't break existing functionality
-- [ ] I have used `shellcheck` on my scripts
-
-## Testing
-
-Describe how you tested your changes.
-
-## Screenshots (if applicable)
-
-Add screenshots of terminal output or UI changes.
+The account it was tested in, and what you saw. Leave out keys, account numbers and names.
