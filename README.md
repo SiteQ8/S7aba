@@ -88,10 +88,10 @@ The AWS paths follow the research of [Rhino Security Labs](https://rhinosecurity
 
 S7aba is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a provider adds a permission or changes one, the list of permissions is reviewed here first, and the book’s section on identity in the cloud is then checked against it. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The list of permissions in the tool follows what the cloud providers add and change, and shows what to revise where the book speaks of identity in the cloud. It adds:
 
 - The cloud permissions that turn an ordinary identity into an administrator, by provider (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- What each command leaves in the logs, so the operations team knows what to look for (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- The log entry behind each command, so the operations team knows what to look for (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 - A joint exercise: the tester runs one command and the defender looks for its trace (chapter 20, Offensive Security and Assurance)
 
 <br clear="both">
@@ -102,17 +102,17 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 <a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-سحابة تنظر إلى الحساب السحابي بعين من اخترقه، فتبين ما تراه الهوية المسروقة وكيف ترفع صلاحياتها وأين يمكن أن تصل، وهي لمن يختبر حسابا يملكه أو معه إذن مكتوب باختباره.
+سحابة تنظر إلى الحساب السحابي بعين من اخترقه، فتبين ما تراه الهوية المسروقة وكيف ترفع صلاحياتها وإلى أين يمكن أن تصل، وهي لمن يختبر حسابا يملكه أو معه إذن مكتوب باختباره.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يضيف مزود سحابي صلاحية جديدة أو يغير صلاحية قائمة تراجع قائمة الصلاحيات هنا أولا، ثم يراجع عليها كلام الكتاب عن الهوية في السحابة.
+تتبع قائمة الصلاحيات في الأداة ما يضيفه مزودو السحابة وما يغيرونه، فتبين ما ينبغي تعديله في كلام الكتاب عن الهوية في السحابة.
 
 - الصلاحيات السحابية التي ترفع هوية عادية إلى مدير، مرتبة بحسب المزود (الفصل 10، أمن الحوسبة السحابية)
-- ما يتركه كل أمر من أثر في السجلات، ليعرف فريق المراقبة عما يبحث (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- تمرين مشترك يشغل فيه المختبر أمرا واحدا ويبحث المدافع عن أثره (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- ما يكتب في السجلات بعد كل أمر، ليعرف فريق المراقبة ما يبحث عنه (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- تمرين مشترك يشغل فيه المهاجم أمرا واحدا ويبحث المدافع عن أثره (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
 <br clear="both">
 
