@@ -1,4 +1,4 @@
-# S7aba | سحابة
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> S7aba | سحابة
 
 <!-- film -->
 ![Ten seconds of an invented CloudTrail log: a quiet morning, then 23 questions in a row from one identity after a single command of S7aba](about/flow.gif)
