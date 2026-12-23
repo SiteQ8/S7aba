@@ -1,13 +1,12 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="S7aba">
-  </picture>
-</p>
-<!-- /logo -->
-
 # S7aba | سحابة
+
+<!-- film -->
+![Ten seconds of an invented CloudTrail log: a quiet morning, then 23 questions in a row from one identity after a single command of S7aba](about/flow.gif)
+
+See your cloud account the way an intruder would.
+
+**[How it works](https://github.3li.info/s7aba/)** | [بالعربية](#بالعربية)
+<!-- /film -->
 
 S7aba looks at a cloud account the way someone who broke into it would. It shows what the stolen identity can see, how it could turn itself into an administrator, and where it could go next. It is a set of Bash scripts for AWS, Azure, Google Cloud and Kubernetes, and سحابة is the Arabic word for cloud.
 
@@ -82,37 +81,31 @@ To report a problem in the tool itself, see [SECURITY.md](SECURITY.md). The cond
 The AWS paths follow the research of [Rhino Security Labs](https://rhinosecuritylabs.com/).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-S7aba is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapter 8 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), says that a break-in to the cloud usually begins with an identity: a leaked key, or a role with more rights than it needs. S7aba puts that to the test in your own account, and the permissions and traces it brings up go into the next edition. The exercise for two is what chapter 20 calls purple teaming.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). The list of permissions in the tool follows what the cloud providers add and change, and shows what to revise where the book speaks of identity in the cloud. It adds:
-
-- The cloud permissions that turn an ordinary identity into an administrator, by provider (chapter 8, Network and Cloud Security, Residency and Sovereignty)
-- The log entry behind each command, so the operations team knows what to look for (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- A joint exercise: the tester runs one command and the defender looks for its trace (chapter 20, Offensive Security and Assurance)
+S7aba is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+انظر إلى حسابك السحابي بعين المخترق.
 
-سحابة تنظر إلى الحساب السحابي بعين من اخترقه، فتبين ما تراه الهوية المسروقة وكيف ترفع صلاحياتها وإلى أين يمكن أن تصل، وهي لمن يختبر حسابا يملكه أو معه إذن مكتوب باختباره.
+**[شرحها](https://github.3li.info/s7aba/ar/)**
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+يقول فصل السحابة في كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) إن الهوية هي جدار الحماية الجديد، وإن السجلات تروي كل ما حدث بشرط أن تكون مفعلة، وسحابة تختبر الجملتين في حسابك أنت، وما تكشفه من صلاحيات وآثار أراجع به الفصل للطبعة القادمة، أما التمرين فمكانه فصل المراقبة.
 
-تتبع قائمة الصلاحيات في الأداة ما يضيفه مزودو السحابة وما يغيرونه، فتبين ما ينبغي تعديله في كلام الكتاب عن الهوية في السحابة.
-
-- الصلاحيات السحابية التي ترفع هوية عادية إلى مدير، مرتبة بحسب المزود (الفصل 10، أمن الحوسبة السحابية)
-- ما يكتب في السجلات بعد كل أمر، ليعرف فريق المراقبة ما يبحث عنه (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-- تمرين مشترك يشغل فيه المهاجم أمرا واحدا ويبحث المدافع عن أثره (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+سحابة من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
